@@ -1,0 +1,422 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Padel Center Emona – Ljubljana</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,300;1,400&family=Montserrat:wght@300;400;500&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --gold: #c9a84c;
+      --gold-light: #e2c97e;
+      --gold-dim: rgba(201,168,76,0.25);
+      --bg: #111010;
+      --bg2: #181614;
+      --text: #e8e0d0;
+      --muted: rgba(232,224,208,0.45);
+    }
+
+    html, body {
+      height: 100%;
+      background: var(--bg);
+      color: var(--text);
+      font-family: 'Montserrat', sans-serif;
+      font-weight: 300;
+      overflow-x: hidden;
+    }
+
+    /* ── Background diagonal lines ── */
+    body::before {
+      content: '';
+      position: fixed;
+      inset: 0;
+      background:
+        repeating-linear-gradient(
+          135deg,
+          transparent,
+          transparent 120px,
+          rgba(201,168,76,0.03) 120px,
+          rgba(201,168,76,0.03) 121px
+        );
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    /* ── Radial glow behind hero text ── */
+    body::after {
+      content: '';
+      position: fixed;
+      top: 30%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      width: 700px;
+      height: 500px;
+      background: radial-gradient(ellipse, rgba(201,168,76,0.07) 0%, transparent 70%);
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    .wrapper {
+      position: relative;
+      z-index: 1;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    /* ── Top bar ── */
+    .topbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 22px 32px;
+      border: 1px solid var(--gold-dim);
+      margin: 20px;
+      letter-spacing: 0.18em;
+      font-size: 10px;
+      text-transform: uppercase;
+      color: var(--muted);
+      opacity: 0;
+      animation: fadeUp 0.8s ease 0.1s forwards;
+    }
+
+    .topbar a {
+      color: var(--muted);
+      text-decoration: none;
+      transition: color 0.3s;
+    }
+    .topbar a:hover { color: var(--gold-light); }
+
+    /* ── Hero ── */
+    .hero {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 40px 24px 20px;
+      gap: 0;
+    }
+
+    .eyebrow {
+      font-family: 'Montserrat', sans-serif;
+      font-weight: 400;
+      letter-spacing: 0.28em;
+      font-size: 10px;
+      color: var(--gold);
+      text-transform: uppercase;
+      opacity: 0;
+      animation: fadeUp 0.8s ease 0.3s forwards;
+    }
+
+    .divider {
+      width: 60px;
+      height: 1px;
+      background: linear-gradient(90deg, transparent, var(--gold), transparent);
+      margin: 18px auto;
+      opacity: 0;
+      animation: fadeUp 0.8s ease 0.5s forwards;
+    }
+
+    .title-main {
+      font-family: 'Cormorant Garamond', serif;
+      font-weight: 300;
+      font-size: clamp(52px, 12vw, 92px);
+      letter-spacing: -0.01em;
+      line-height: 1;
+      color: var(--text);
+      opacity: 0;
+      animation: fadeUp 0.9s ease 0.5s forwards;
+    }
+
+    .title-italic {
+      font-family: 'Cormorant Garamond', serif;
+      font-weight: 300;
+      font-style: italic;
+      font-size: clamp(56px, 13vw, 100px);
+      letter-spacing: 0.01em;
+      line-height: 1.05;
+      background: linear-gradient(135deg, var(--gold-light) 0%, var(--gold) 60%, #a07830 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      opacity: 0;
+      animation: fadeUp 0.9s ease 0.65s forwards;
+    }
+
+    .subtitle {
+      font-family: 'Montserrat', sans-serif;
+      font-weight: 300;
+      letter-spacing: 0.35em;
+      font-size: 11px;
+      color: var(--muted);
+      text-transform: uppercase;
+      margin-top: 14px;
+      opacity: 0;
+      animation: fadeUp 0.8s ease 0.8s forwards;
+    }
+
+    .subtitle span {
+      color: var(--gold-dim);
+      margin: 0 10px;
+      font-size: 14px;
+      vertical-align: middle;
+    }
+
+    .divider2 {
+      width: 60px;
+      height: 1px;
+      background: linear-gradient(90deg, transparent, var(--gold), transparent);
+      margin: 22px auto;
+      opacity: 0;
+      animation: fadeUp 0.8s ease 0.9s forwards;
+    }
+
+    .tagline {
+      font-family: 'Montserrat', sans-serif;
+      font-weight: 300;
+      letter-spacing: 0.22em;
+      font-size: 10px;
+      color: var(--muted);
+      text-transform: uppercase;
+      max-width: 340px;
+      line-height: 2;
+      opacity: 0;
+      animation: fadeUp 0.8s ease 1s forwards;
+    }
+
+    /* ── Opening ── */
+    .opening {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 6px;
+      margin-top: 32px;
+      opacity: 0;
+      animation: fadeUp 0.8s ease 1.1s forwards;
+    }
+
+    .opening-label {
+      font-family: 'Montserrat', sans-serif;
+      letter-spacing: 0.28em;
+      font-size: 9px;
+      text-transform: uppercase;
+      color: var(--gold);
+    }
+
+    .opening-date {
+      font-family: 'Cormorant Garamond', serif;
+      font-weight: 300;
+      font-size: clamp(28px, 7vw, 44px);
+      letter-spacing: 0.05em;
+      color: var(--text);
+    }
+
+    /* ── Countdown ── */
+    .countdown {
+      display: flex;
+      align-items: flex-end;
+      justify-content: center;
+      gap: 0;
+      margin-top: 28px;
+      opacity: 0;
+      animation: fadeUp 0.8s ease 1.25s forwards;
+    }
+
+    .countdown-item {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      min-width: 80px;
+    }
+
+    .countdown-num {
+      font-family: 'Cormorant Garamond', serif;
+      font-weight: 300;
+      font-size: clamp(36px, 9vw, 58px);
+      line-height: 1;
+      color: var(--text);
+      letter-spacing: -0.02em;
+    }
+
+    .countdown-label {
+      font-family: 'Montserrat', sans-serif;
+      font-weight: 400;
+      letter-spacing: 0.25em;
+      font-size: 8px;
+      color: var(--muted);
+      text-transform: uppercase;
+      margin-top: 4px;
+    }
+
+    .countdown-dot {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 24px;
+      color: var(--gold);
+      padding-bottom: 22px;
+      padding-inline: 4px;
+    }
+
+    /* ── Instagram button ── */
+    .ig-btn {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 12px;
+      margin: 40px auto 10px;
+      padding: 16px 36px;
+      border: 1px solid rgba(201,168,76,0.4);
+      background: transparent;
+      color: var(--text);
+      font-family: 'Montserrat', sans-serif;
+      font-weight: 400;
+      letter-spacing: 0.25em;
+      font-size: 10px;
+      text-transform: uppercase;
+      text-decoration: none;
+      cursor: pointer;
+      transition: border-color 0.3s, background 0.3s, color 0.3s;
+      width: calc(100% - 80px);
+      max-width: 400px;
+      opacity: 0;
+      animation: fadeUp 0.8s ease 1.4s forwards;
+    }
+
+    .ig-btn:hover {
+      border-color: var(--gold);
+      background: rgba(201,168,76,0.07);
+      color: var(--gold-light);
+    }
+
+    .ig-icon {
+      width: 18px;
+      height: 18px;
+      flex-shrink: 0;
+    }
+
+    /* ── Footer ── */
+    footer {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 16px 32px;
+      margin: 10px 20px 20px;
+      border: 1px solid var(--gold-dim);
+      font-size: 9px;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--muted);
+      opacity: 0;
+      animation: fadeUp 0.8s ease 1.5s forwards;
+    }
+
+    /* ── Animations ── */
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(18px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+
+    /* ── Mobile tweaks ── */
+    @media (max-width: 480px) {
+      .topbar, footer { margin: 12px; padding: 14px 18px; }
+      .ig-btn { width: calc(100% - 48px); }
+      .countdown-item { min-width: 64px; }
+    }
+  </style>
+</head>
+<body>
+<div class="wrapper">
+
+  <!-- Top bar -->
+  <div class="topbar">
+    <span>Ljubljana, Slovenia</span>
+    <a href="mailto:info@padel-emona.si">info@padel-emona.si</a>
+  </div>
+
+  <!-- Hero -->
+  <main class="hero">
+    <p class="eyebrow">Ljubljana's Premier Padel Destination</p>
+    <div class="divider"></div>
+
+    <h1 class="title-main">Padel Center</h1>
+    <h1 class="title-italic">Emona</h1>
+
+    <p class="subtitle">Ljubljana <span>·</span> Slovenia</p>
+    <div class="divider2"></div>
+
+    <p class="tagline">Something extraordinary is being built</p>
+
+    <!-- Opening -->
+    <div class="opening">
+      <span class="opening-label">Grand Opening</span>
+      <span class="opening-date">October 2026</span>
+    </div>
+
+    <!-- Countdown -->
+    <div class="countdown" id="countdown">
+      <div class="countdown-item">
+        <span class="countdown-num" id="days">—</span>
+        <span class="countdown-label">Days</span>
+      </div>
+      <span class="countdown-dot">·</span>
+      <div class="countdown-item">
+        <span class="countdown-num" id="hours">—</span>
+        <span class="countdown-label">Hours</span>
+      </div>
+      <span class="countdown-dot">·</span>
+      <div class="countdown-item">
+        <span class="countdown-num" id="minutes">—</span>
+        <span class="countdown-label">Minutes</span>
+      </div>
+    </div>
+
+    <!-- Instagram -->
+    <a class="ig-btn" href="https://instagram.com/padel.emona" target="_blank" rel="noopener">
+      <svg class="ig-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+        <rect x="2" y="2" width="20" height="20" rx="5"/>
+        <circle cx="12" cy="12" r="4"/>
+        <circle cx="17.5" cy="6.5" r="0.5" fill="currentColor" stroke="none"/>
+      </svg>
+      Follow @padel.emona
+    </a>
+  </main>
+
+  <!-- Footer -->
+  <footer>
+    <span>© 2026 Padel Center Emona</span>
+    <span>Ljubljana, Slovenia</span>
+  </footer>
+
+</div>
+
+<script>
+  // Target: October 1, 2026
+  const target = new Date('2026-10-01T10:00:00');
+
+  function update() {
+    const now = new Date();
+    const diff = target - now;
+    if (diff <= 0) {
+      document.getElementById('days').textContent = '0';
+      document.getElementById('hours').textContent = '00';
+      document.getElementById('minutes').textContent = '00';
+      return;
+    }
+    const d = Math.floor(diff / 86400000);
+    const h = Math.floor((diff % 86400000) / 3600000);
+    const m = Math.floor((diff % 3600000) / 60000);
+    document.getElementById('days').textContent = d;
+    document.getElementById('hours').textContent = String(h).padStart(2, '0');
+    document.getElementById('minutes').textContent = String(m).padStart(2, '0');
+  }
+
+  update();
+  setInterval(update, 10000);
+</script>
+</body>
+</html>
